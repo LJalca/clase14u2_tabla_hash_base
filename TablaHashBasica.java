@@ -18,12 +18,18 @@ public class TablaHashBasica {
         return Math.abs(suma) % capacidad;
     }
 
-    public void insertar(String clave, String valor) {
+        public void insertar(String clave, String valor) {
         // TODO 2: Calcular el indice llamando a calcularIndice(clave).
         // Si tabla[indice] ya tiene un dato con otra clave, mostrar un aviso corto de colision.
         // Guardar new EntradaHash(clave, valor) en tabla[indice].
         // Referencia: Diapositiva 14 (Metodo insertar).
+        int indice = calcularIndice(clave);
+        if (tabla[indice] != null && !tabla[indice].clave.equals(clave)) {
+            System.out.println("Aviso de colision en indice " + indice + ": se sobrescribe '" + tabla[indice].clave + "' con '" + clave + "'");
+        }
+        tabla[indice] = new EntradaHash(clave, valor);
     }
+
 
     public String buscar(String clave) {
         // TODO 3: Calcular el indice llamando a calcularIndice(clave).
