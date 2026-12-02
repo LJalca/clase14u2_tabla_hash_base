@@ -49,6 +49,11 @@ public class TablaHashBasica {
         // Si tabla[indice] != null y tabla[indice].clave.equals(clave),
         // asignar tabla[indice] = null y retornar true. Si no existe, retornar false.
         // Referencia: Diapositiva 16 (Metodo eliminar).
+        int indice = calcularIndice(clave);
+        if (tabla[indice] != null && tabla[indice].clave.equals(clave)) {
+            tabla[indice] = null;
+            return true;
+        }
         return false;
     }
 
