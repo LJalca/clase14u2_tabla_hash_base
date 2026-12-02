@@ -18,7 +18,7 @@ public class TablaHashBasica {
         return Math.abs(suma) % capacidad;
     }
 
-        public void insertar(String clave, String valor) {
+    public void insertar(String clave, String valor) {
         // TODO 2: Calcular el indice llamando a calcularIndice(clave).
         // Si tabla[indice] ya tiene un dato con otra clave, mostrar un aviso corto de colision.
         // Guardar new EntradaHash(clave, valor) en tabla[indice].
@@ -36,8 +36,13 @@ public class TablaHashBasica {
         // Si tabla[indice] != null y tabla[indice].clave.equals(clave), retornar tabla[indice].valor.
         // En caso contrario, retornar null.
         // Referencia: Diapositiva 15 (Metodo buscar en O(1)).
+        int indice = calcularIndice(clave);
+        if (tabla[indice] != null && tabla[indice].clave.equals(clave)) {
+            return tabla[indice].valor;
+        }
         return null;
     }
+
 
     public boolean eliminar(String clave) {
         // TODO 4: Calcular el indice llamando a calcularIndice(clave).
