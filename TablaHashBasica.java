@@ -11,7 +11,11 @@ public class TablaHashBasica {
         // TODO 1: Recorrer cada caracter de 'clave' con un ciclo for,
         // sumar su valor numerico (clave.charAt(i)) y retornar Math.abs(suma) % capacidad.
         // Referencia: Diapositiva 13 (Funcion Hash para claves String).
-        return 0;
+        int suma = 0;
+        for (int i = 0; i < clave.length(); i++) {
+            suma += clave.charAt(i);
+        }
+        return Math.abs(suma) % capacidad;
     }
 
     public void insertar(String clave, String valor) {
